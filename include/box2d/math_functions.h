@@ -449,7 +449,7 @@ B2_INLINE float b2UnwindAngle( float radians )
 
 	// Work in doubles. Adding and removing this constant rounds to the nearest integer.
 	// https://stackoverflow.com/questions/17035464/a-fast-method-to-round-a-double-to-a-32-bit-int-explained
-	double twoPi = 2.0f * B2_PI;
+	double twoPi = 6.283185307179586476925286766559;
 	double roundToNearest = 6755399441055744.0;
 	double a = x;
 	double k = ( a / twoPi + roundToNearest ) - roundToNearest;

@@ -43,6 +43,12 @@ int MathTest( void )
 		ENSURE_SMALL( diff, ATAN_TOL );
 	}
 
+	// Unwinding a large angle should not accumulate the float error in B2_PI
+	// once per revolution. 9999 radians is about 1591 revolutions, where using
+	// the float value of 2*pi would drift by roughly 2.8e-4 radians.
+	ENSURE_SMALL( b2UnwindAngle( 9999.0f ) - 2.4521763f, 1.0e-5f );
+	ENSURE_SMALL( b2UnwindAngle( -9999.0f ) + 2.4521763f, 1.0e-5f );
+
 	for ( float y = -1.0f; y <= 1.0f; y += 0.01f )
 	{
 		for ( float x = -1.0f; x <= 1.0f; x += 0.01f )
